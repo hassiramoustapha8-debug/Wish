@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Beautiful Wish</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #f1c40f;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #f1c40f;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 15px;
+            line-height: 1.6;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌙 Welcome / Bienvenue 🌙</h1>
+    <p>Please enter your name<br>Veuillez entrer votre nom</p>
+
+    <input type="text" id="nameInput" placeholder="Your name / Votre nom">
+    <br>
+    <button onclick="wishUser()">Receive the Wish</button>
+
+    <div class="message" id="wishMessage"></div>
+</div>
+
+<script>
+    function wishUser() {
+        var name = document.getElementById("nameInput").value;
+
+        if (name.trim() === "") {
+            alert("Please enter your name / Veuillez entrer votre nom");
+            return;
+        }
+
+        document.getElementById("wishMessage").style.display = "block";
+        document.getElementById("wishMessage").innerHTML =
+            "<strong>Dear " + name + ",</strong><br><br>" +
+            "✨ May Allah grant you a beautiful life filled with peace, success, and blessings in this world (Duniya) and eternal happiness in the Hereafter (Akhirah).<br><br>" +
+            "✨ Qu’Allah t’accorde une vie magnifique remplie de paix, de réussite et de bénédictions ici-bas (Duniya) et un bonheur éternel dans l’au-delà (Akhirah).<br><br>" +
+            "🤲 Ameen.";
+    }
+</script>
+
+</body>
+</html>
